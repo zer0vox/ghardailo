@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Orders" icon-name="standard:orders">
+        <div class="header-note">
+            <lightning-icon icon-name="utility:list" size="x-small" class="brand-icon"></lightning-icon>
+            <span>Order management queue</span>
+        </div>
+        <div class="wrap">
+            <div class="toolbar">
+                <div class="view-row">
+                    <lightning-combobox
+                        label="Saved View"
+                        value={selectedViewKey}
+                        options={viewOptions}
+                        onchange={handleViewChange}
+                    ></lightning-combobox>
+                    <div class="view-actions slds-m-top_x-small">
+                        <lightning-button-group>
+                            <lightning-button label="Save View" onclick={handleSaveView}></lightning-button>
+                            <lightning-button label="Delete View" onclick={handleDeleteView} variant="destructive-text"></lightning-button>
+                        </lightning-button-group>
+                    </div>
+                </div>
+                <lightning-combobox
+                    label="Filter by Status"
+                    value={selectedStatus}
+                    options={statusOptions}
+                    onchange={handleStatusChange}
+                ></lightning-combobox>
+                <p class="count slds-text-body_small">{filteredCountLabel}</p>
+            </div>
+            <template if:true={isLoading}>
+                <lightning-spinner size="small" alternative-text="Loading orders"></lightning-spinner>
+            </template>
+            <template if:true={hasRows}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={filteredOrders}
+                    columns={columns}
+                    max-row-selection="1"
+                    onrowselection={handleRowSelection}
+                ></lightning-datatable>
+            </template>
+            <template if:true={showEmpty}>
+                <p class="slds-text-color_weak slds-m-top_small">No orders found for this filter.</p>
+            </template>
+            <template if:true={errorMessage}>
+                <p class="slds-text-color_error slds-m-top_small">{errorMessage}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

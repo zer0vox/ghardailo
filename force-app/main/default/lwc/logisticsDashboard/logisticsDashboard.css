@@ -1,0 +1,23 @@
+:host {
+  --deep-sky-blue: #1eaee1;
+  --azure: #cfe4e8;
+  --midnight-blue: #222689;
+  --navy-blue: #0b0a9b;
+}
+
+.dash-bg { background: #f6fbfc; }
+.meta-text { margin: 0; color: #425466; font-size: .82rem; font-weight: 600; }
+.stale-badge { --sds-c-badge-color-background: #fef1ee; --sds-c-badge-text-color: #ba0517; }
+.row-title { margin: 0 0 .6rem .1rem; color: #0b0a9b; font-size: 1rem; font-weight: 700; letter-spacing: .01em; }
+.tile { border-radius: .6rem; }
+.tile.deep { --sds-c-card-color-background: var(--deep-sky-blue); --sds-c-card-text-color: #032336; }
+.tile.azure { --sds-c-card-color-background: var(--azure); --sds-c-card-text-color: #1d2e33; }
+.tile.midnight { --sds-c-card-color-background: var(--midnight-blue); --sds-c-card-text-color: #f1f4ff; }
+.tile.navy { --sds-c-card-color-background: var(--navy-blue); --sds-c-card-text-color: #f1f4ff; }
+.metric { font-weight: 700; }
+.kpi-body { min-height: 4.2rem; padding-top: .5rem; padding-bottom: .5rem; }
+.trend-icon { --sds-c-icon-color-foreground-default: currentColor; }
+.section-shell { border-radius: .6rem; padding: .2rem; }
+.section-shell.azure { background: linear-gradient(180deg, rgba(207,228,232,.6), rgba(207,228,232,.2)); }
+.section-shell.midnight { background: linear-gradient(180deg, rgba(34,38,137,.16), rgba(34,38,137,.06)); }
+.section-shell.navy { background: linear-gradient(180deg, rgba(11,10,155,.14), rgba(11,10,155,.05)); }

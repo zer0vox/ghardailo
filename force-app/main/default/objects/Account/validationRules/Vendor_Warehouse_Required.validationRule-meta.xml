@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vendor_Warehouse_Required</fullName>
+    <active>true</active>
+    <description
+  >Ensures Vendor accounts have a warehouse/capacity assigned</description>
+    <errorConditionFormula
+  >AND(RecordType.Name = "Vendor", ISBLANK(Capacity__c))</errorConditionFormula>
+    <errorDisplayField>Capacity__c</errorDisplayField>
+    <errorMessage
+  >Vendor accounts must have a Warehouse/Capacity assigned.</errorMessage>
+</ValidationRule>

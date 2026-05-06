@@ -1,0 +1,4 @@
+Customer_Name__c,Customer_Phone__c,Order_Status__c,Priority__c,Order_Date__c,Total_Weight_kg__c,Origin_Address__c,Destination_Address__c
+Acme Corp,(555) 123-4567,New,Standard,2024-01-15,150.5,"123 Main St, Anytown, USA","456 Oak Ave, Somewhere, USA"
+Tech Solutions Inc,(555) 987-6543,Processing,Urgent,2024-01-16,75.2,"789 Pine Rd, Tech City, USA","321 Elm St, Business District, USA"
+Acme Corp,(555) 123-4567,Shipped,Standard,2024-01-14,200.0,"123 Main St, Anytown, USA","654 Maple Dr, Suburbia, USA"

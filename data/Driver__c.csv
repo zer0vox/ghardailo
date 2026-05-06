@@ -1,0 +1,5 @@
+Name,Email__c,Phone__c,Driver_Status__c,Vehicle_Type__c,Vehicle_Capacity_kg__c,License_Number__c,Hire_Date__c
+John Smith,john.smith@company.com,(555) 111-2222,Available,Truck,5000,DL123456,2023-03-15
+Sarah Johnson,sarah.johnson@company.com,(555) 333-4444,On Route,Van,2000,DL789012,2023-05-20
+Mike Davis,mike.davis@company.com,(555) 555-6666,Available,Truck,4500,DL345678,2023-07-10
+Lisa Brown,lisa.brown@company.com,(555) 777-8888,Off Duty,Van,1800,DL901234,2023-09-05

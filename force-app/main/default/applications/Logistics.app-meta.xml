@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#023E8A</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Logistics Management System</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Logistics</label>
+    <navType>Standard</navType>
+    <tabs>Logistics_Home</tabs>
+    <tabs>Orders</tabs>
+    <tabs>Dispatches</tabs>
+    <tabs>Driver__c</tabs>
+    <tabs>Shipment__c</tabs>
+    <tabs>Tracking_Events</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Logistics_UtilityBar</utilityBar>
+</CustomApplication>

@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Dispatch Board" icon-name="standard:work_order">
+        <div class="header-note">
+            <lightning-icon icon-name="utility:drag_and_drop" size="x-small" class="brand-icon"></lightning-icon>
+            <span>Logistics operations board</span>
+        </div>
+        <div class="slds-p-horizontal_medium slds-p-top_small slds-text-body_small slds-text-color_weak">
+            Drag dispatch cards between columns to update status
+        </div>
+        <template if:true={isLoading}>
+            <lightning-spinner size="small" alternative-text="Loading dispatches"></lightning-spinner>
+        </template>
+        <div class="slds-grid slds-wrap slds-gutters slds-p-around_medium">
+            <template for:each={columns} for:item="col">
+                <div key={col.status} class="slds-col slds-size_1-of-1 slds-large-size_1-of-4">
+                    <section class="slds-box board-col" ondrop={handleDrop} ondragover={handleDragOver} data-status={col.status}>
+                        <div class="slds-grid slds-grid_align-spread slds-m-bottom_small col-head">
+                            <h3 class="slds-text-title_caps">{col.status}</h3>
+                            <lightning-badge label={col.count}></lightning-badge>
+                        </div>
+                        <template if:true={col.items.length}>
+                            <template for:each={col.items} for:item="item">
+                                <article key={item.Id} class="slds-card slds-m-bottom_x-small dispatch-card" draggable="true" ondragstart={handleDragStart} onclick={handleCardClick} data-id={item.Id}>
+                                    <div class="slds-card__body slds-card__body_inner">
+                                        <p class="slds-text-heading_small">{item.Name}</p>
+                                        <p class="meta">Shipment: {item.shipmentName}</p>
+                                        <p class="meta">Driver: {item.driverName}</p>
+                                        <p class="meta">Pickup: {item.pickupTime}</p>
+                                    </div>
+                                </article>
+                            </template>
+                        </template>
+                        <template if:false={col.items.length}>
+                            <p class="slds-text-color_weak slds-text-body_small">No dispatches</p>
+                        </template>
+                    </section>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

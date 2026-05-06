@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Must_Be_Active_To_Order</fullName>
+    <active>true</active>
+    <description
+  >Customer accounts must be active to create or edit orders</description>
+    <errorConditionFormula
+  >AND(RecordType.Name = "Customer", TEXT(Active__c) != "Yes")</errorConditionFormula>
+    <errorDisplayField>Active__c</errorDisplayField>
+    <errorMessage
+  >Customer accounts must be marked as Active to place orders. Please contact your administrator if you need to activate this account.</errorMessage>
+</ValidationRule>

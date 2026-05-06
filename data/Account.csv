@@ -1,0 +1,6 @@
+Name,Type,Phone,Industry,Active__c
+Acme Corp,Customer,(555) 123-4567,Manufacturing,true
+Tech Solutions Inc,Customer,(555) 987-6543,Technology,true
+Global Logistics,Vendor,(555) 456-7890,Transportation,true
+Fast Delivery Co,Vendor,(555) 321-0987,Transportation,true
+Premium Shipping,Vendor,(555) 654-3210,Transportation,true

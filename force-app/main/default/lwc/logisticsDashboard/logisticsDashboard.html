@@ -1,0 +1,43 @@
+<template>
+    <div class="slds-p-around_medium dash-bg">
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small">
+            <p class="meta-text">Last updated: {lastUpdatedLabel}</p>
+            <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                <template if:true={isStale}>
+                    <lightning-badge label="Stale data" class="stale-badge"></lightning-badge>
+                </template>
+                <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" onclick={handleManualRefresh}></lightning-button-icon>
+            </div>
+        </div>
+        <p class="row-title">Operations Snapshot</p>
+        <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+            <template for:each={tiles} for:item="tile">
+                <div key={tile.key} class="slds-col slds-size_1-of-1 slds-large-size_1-of-4 slds-m-bottom_small">
+                    <lightning-card title={tile.label} class={tile.tileClass}>
+                        <div class="kpi-body slds-p-horizontal_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                            <p class="slds-text-heading_large metric">{tile.value}</p>
+                            <lightning-icon icon-name={tile.icon} size="small" alternative-text="trend" class="trend-icon"></lightning-icon>
+                        </div>
+                    </lightning-card>
+                </div>
+            </template>
+        </div>
+
+        <p class="row-title">Order And Tracking</p>
+        <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_medium">
+                <div class="section-shell azure"><c-order-list></c-order-list></div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_medium">
+                <div class="section-shell midnight"><c-tracking-timeline></c-tracking-timeline></div>
+            </div>
+        </div>
+
+        <p class="row-title">Dispatch Execution</p>
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1">
+                <div class="section-shell navy"><c-dispatch-board></c-dispatch-board></div>
+            </div>
+        </div>
+    </div>
+</template>

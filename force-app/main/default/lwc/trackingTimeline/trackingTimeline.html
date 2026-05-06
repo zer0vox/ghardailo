@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Tracking Timeline" icon-name="standard:scan_card">
+        <div class="header-note">
+            <lightning-icon icon-name="utility:trail" size="x-small" class="brand-icon"></lightning-icon>
+            <span>Shipment event trail</span>
+        </div>
+        <div class="wrap">
+            <lightning-combobox
+                label="Dispatch"
+                value={selectedDispatchId}
+                options={dispatchOptions}
+                placeholder="Select a dispatch"
+                onchange={handleDispatchChange}
+                class="slds-m-bottom_small"
+            ></lightning-combobox>
+            <template if:true={isLoading}>
+                <lightning-spinner size="small" alternative-text="Loading tracking events"></lightning-spinner>
+            </template>
+            <template if:true={hasEvents}>
+                <ul class="timeline">
+                    <template for:each={events} for:item="event">
+                        <li key={event.Id} class="timeline-item">
+                            <span class={event.dotClass}></span>
+                            <div class="timeline-content">
+                                <p class="slds-text-title_bold">{event.Event_Status__c}</p>
+                                <p class="slds-text-body_small slds-text-color_weak">{event.formattedTimestamp}</p>
+                                <p class="field">{event.locationText}</p>
+                                <p class="field">{event.notesText}</p>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template if:true={showEmpty}>
+                <p class="slds-text-color_weak">No tracking events yet</p>
+            </template>
+            <template if:true={errorMessage}>
+                <p class="slds-text-color_error slds-m-top_small">{errorMessage}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

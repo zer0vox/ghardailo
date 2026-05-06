@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bulk</fullName>
+    <active>true</active>
+    <description>Bulk order record type for large volume orders</description>
+    <label>Bulk</label>
+</RecordType>
